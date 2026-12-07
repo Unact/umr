@@ -90,10 +90,6 @@ class _RreturnedActsViewState extends State<_RreturnedActsView> {
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setState) {
-            final filteredSellers = selectedStorage != null ?
-              vm.state.sellers.where((e) => e.id == selectedStorage?.sellerId).toList() :
-              <ApiSeller>[];
-
             return SimpleAlertDialog(
               title: const Text('Укажите данные для товара'),
               content: SingleChildScrollView(
@@ -111,7 +107,7 @@ class _RreturnedActsViewState extends State<_RreturnedActsView> {
                       onChanged: (newVal) {
                         setState(() {
                           selectedStorage = newVal;
-                          selectedSeller = null;
+                          selectedSeller = vm.state.sellers.firstWhereOrNull((e) => e.id == newVal?.sellerId);
                         });
                       }
                     ),
@@ -121,7 +117,7 @@ class _RreturnedActsViewState extends State<_RreturnedActsView> {
                       menuMaxHeight: 200,
                       initialValue: selectedSeller,
                       decoration: const InputDecoration(labelText: 'Причина возврата'),
-                      items: filteredSellers.map((e) => DropdownMenuItem(
+                      items: vm.state.sellers.map((e) => DropdownMenuItem(
                         value: e,
                         child: Text(e.name)
                       )).toList(),
